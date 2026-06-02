@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: delivery-dispatch
+  profiles:
+    default: local
+  flyway:
+    enabled: true
+  devtools:
+    restart:
+      enabled: false
+    livereload:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+dispatch:
+  api-base-path: /api/v1
+  public-base-url: ${DISPATCH_PUBLIC_BASE_URL:http://localhost:8080}
+  tracking-link-secret: ${DISPATCH_TRACKING_LINK_SECRET:change-this-in-production}
+  maps:
+    provider: google
+    api-key: ${GOOGLE_MAPS_API_KEY:}
+  storage:
+    provider: local
+    local-path: ./storage
+  cloud-relay:
+    enabled: false

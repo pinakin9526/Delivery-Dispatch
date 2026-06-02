@@ -1,0 +1,21 @@
+spring:
+  config:
+    activate:
+      on-profile: self-host
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/dispatch}
+    username: ${SPRING_DATASOURCE_USERNAME:dispatch}
+    password: ${SPRING_DATASOURCE_PASSWORD:dispatch}
+
+server:
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  port: ${SERVER_PORT:8080}
+
+dispatch:
+  deployment-mode: self-host
+  public-base-url: ${DISPATCH_PUBLIC_BASE_URL:http://localhost:8080}
+  storage:
+    provider: local
+    local-path: ${DISPATCH_STORAGE_LOCAL_PATH:./storage}
+  cloud-relay:
+    enabled: ${DISPATCH_CLOUD_RELAY_ENABLED:false}

@@ -1,0 +1,18 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/dispatch_test}
+    username: ${SPRING_DATASOURCE_USERNAME:dispatch}
+    password: ${SPRING_DATASOURCE_PASSWORD:dispatch}
+  flyway:
+    clean-disabled: false
+
+dispatch:
+  deployment-mode: test
+  storage:
+    provider: local
+    local-path: ./storage-test
+  cloud-relay:
+    enabled: false

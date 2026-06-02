@@ -1,0 +1,27 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/dispatch}
+    username: ${SPRING_DATASOURCE_USERNAME:dispatch}
+    password: ${SPRING_DATASOURCE_PASSWORD:dispatch}
+  devtools:
+    restart:
+      enabled: true
+      poll-interval: 1s
+      quiet-period: 400ms
+    livereload:
+      enabled: true
+
+server:
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  port: ${SERVER_PORT:8080}
+
+dispatch:
+  deployment-mode: local
+  storage:
+    provider: local
+    local-path: ./storage
+  cloud-relay:
+    enabled: false

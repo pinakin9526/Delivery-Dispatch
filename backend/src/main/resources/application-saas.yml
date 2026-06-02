@@ -1,0 +1,16 @@
+spring:
+  config:
+    activate:
+      on-profile: saas
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+dispatch:
+  deployment-mode: saas
+  storage:
+    provider: ${DISPATCH_STORAGE_PROVIDER:s3}
+    local-path: ${DISPATCH_STORAGE_LOCAL_PATH:}
+  cloud-relay:
+    enabled: true
